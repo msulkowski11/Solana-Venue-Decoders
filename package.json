@@ -1,6 +1,6 @@
 {
   "name": "solana-venue-decoders",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Decode launches, trades and graduations on pump.fun, PumpSwap, Raydium LaunchLab, Raydium CPMM, Meteora DBC and Meteora DAMM v2 from raw Solana transactions. No dependencies.",
   "main": "src/index.js",
   "types": "index.d.ts",

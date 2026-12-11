@@ -60,7 +60,7 @@ const DECODERS = {
       // A normal buy puts fees on top (user_quote_amount_in > quote_amount_in); an exact-quote-in buy
       // takes them out of the amount (quote_amount_in is the total). Either way the larger is what the user paid.
       return { type: 'trade', venue: 'pumpswap', pool, user, side: 'buy', baseAmount: baseOut,
-        quoteAmount: userQuoteIn > quoteIn ? userQuoteIn : quoteIn, lpFee, protocolFee,
+        quoteAmount: userQuoteIn > quoteIn ? userQuoteIn : quoteIn, poolQuoteAmount: quoteIn, lpFee, protocolFee,
         poolBaseReservesBefore: poolBase, poolQuoteReservesBefore: poolQuote, virtualQuoteReserves, timestamp };
     },
     [disc('SellEvent')]: (r) => {
@@ -70,7 +70,7 @@ const DECODERS = {
       const quoteOutNet = r.u64(), userQuoteOut = r.u64(), pool = r.key(), user = r.key();
       const virtualQuoteReserves = pumpSwapVirtualQuote(r, false);
       return { type: 'trade', venue: 'pumpswap', pool, user, side: 'sell', baseAmount: baseIn,
-        quoteAmount: userQuoteOut || quoteOutNet || quoteOut, lpFee, protocolFee,
+        quoteAmount: userQuoteOut || quoteOutNet || quoteOut, poolQuoteAmount: quoteOut, lpFee, protocolFee,
         poolBaseReservesBefore: poolBase, poolQuoteReservesBefore: poolQuote, virtualQuoteReserves, timestamp };
     },
     [disc('CreatePoolEvent')]: (r) => {

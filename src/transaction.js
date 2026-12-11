@@ -48,7 +48,7 @@ function rebuildCpmmSwaps(cpmmSwaps, events, tx, keys) {
     if (inPre == null || inPost == null || outPre == null || outPost == null || !(inPost > inPre) || !(outPre > outPost)) continue;
     out.push({ program: CPMM, type: 'swap', venue: 'raydium-cpmm', pool, inputMint: s.inputMint, outputMint: s.outputMint,
       inputAmount: inPost - inPre, outputAmount: outPre - outPost, inputVaultBefore: null, outputVaultBefore: null,
-      user: s.user, rebuilt: true });
+      inputVaultBalanceBefore: inPre, outputVaultBalanceBefore: outPre, user: s.user, rebuilt: true });
   }
   return out;
 }

@@ -149,6 +149,10 @@ test('Raydium CPMM swaps lost to a cut-off log are rebuilt exactly from the vaul
   for (const [i, e] of rebuilt.entries()) {
     assert.equal(e.rebuilt, true);
     for (const k of ['pool', 'inputMint', 'outputMint', 'inputAmount', 'outputAmount']) assert.equal(e[k], real[i][k], k);
+    // Vault balances include fees not yet claimed, so they sit at or just above the event's own vault values.
+    assert.ok(e.inputVaultBalanceBefore >= real[i].inputVaultBefore, 'input vault balance');
+    assert.ok(e.outputVaultBalanceBefore >= real[i].outputVaultBefore, 'output vault balance');
+    assert.ok(e.outputVaultBalanceBefore - real[i].outputVaultBefore < real[i].outputVaultBefore / 100n, 'within 1%');
   }
 });
 

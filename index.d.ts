@@ -23,7 +23,8 @@ export interface PumpGraduation extends Base { venue: 'pump'; type: 'graduation'
 export interface PumpMigration extends Base { venue: 'pump'; type: 'migration'; mint: string; pool: string; user: string; }
 
 export interface PumpSwapTrade extends Base { venue: 'pumpswap'; type: 'trade'; pool: string; user: string; side: Side;
-  baseAmount: bigint; quoteAmount: bigint; lpFee: bigint; protocolFee: bigint;
+  /** quoteAmount is what the user paid or got; poolQuoteAmount is the pool's own figure (quote_amount_in / quote_amount_out), before the fees on top. */
+  baseAmount: bigint; quoteAmount: bigint; poolQuoteAmount: bigint; lpFee: bigint; protocolFee: bigint;
   poolBaseReservesBefore: bigint; poolQuoteReservesBefore: bigint; virtualQuoteReserves: bigint; }
 export interface PumpSwapPool extends Base { venue: 'pumpswap'; type: 'pool'; pool: string; baseMint: string; quoteMint: string;
   baseDecimals: number; quoteDecimals: number; creator: string; }
@@ -39,7 +40,9 @@ export interface CpmmSwap extends Base { venue: 'raydium-cpmm'; type: 'swap'; po
   /** Vault balances as the event reports them; null on a rebuilt swap. */
   inputVaultBefore: bigint | null; outputVaultBefore: bigint | null;
   /** True when the log was cut short and the swap was rebuilt from its instruction and the vault balances. */
-  rebuilt?: boolean; user?: string; }
+  rebuilt?: boolean; user?: string;
+  /** Rebuilt swaps only: the vaults' token balances before the swap (these include fees not yet claimed, so they can differ slightly from the event's vault values). */
+  inputVaultBalanceBefore?: bigint; outputVaultBalanceBefore?: bigint; }
 
 export interface DbcTrade extends Base { venue: 'meteora-dbc'; type: 'trade'; pool: string; config: string; baseMint: string;
   quoteMint: string; user: string; side: Side; baseAmount: bigint; quoteAmount: bigint; sqrtPriceX64: bigint;
