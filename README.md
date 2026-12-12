@@ -1,5 +1,7 @@
 # solana-venue-decoders
 
+[![tests](https://github.com/msulkowski11/Solana-Venue-Decoders/actions/workflows/test.yml/badge.svg)](https://github.com/msulkowski11/Solana-Venue-Decoders/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Decode launches, trades and graduations on the Solana venues where new coins launch, straight from raw transactions. No dependencies, no web3.js, Node 18+.
 
 | Venue | Program | Events |

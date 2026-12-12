@@ -13,5 +13,8 @@
   },
   "engines": { "node": ">=18" },
   "keywords": ["solana", "pump.fun", "pumpswap", "raydium", "launchlab", "meteora", "dbc", "damm", "decoder", "indexer", "memecoin"],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/msulkowski11/Solana-Venue-Decoders.git" },
+  "homepage": "https://github.com/msulkowski11/Solana-Venue-Decoders#readme",
+  "bugs": "https://github.com/msulkowski11/Solana-Venue-Decoders/issues"
 }
