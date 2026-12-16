@@ -34,7 +34,7 @@ One script, `run.js`, watches every source at the same time, from the same machi
 
 ## Run it yourself
 
-Needs Node 22+ and a Monolith key (free at [ketos-theta.vercel.app/monolith.html](https://ketos-theta.vercel.app/monolith.html)):
+Needs Node 22+ and a Monolith key (free at [www.ketossystems.com/monolith.html](https://www.ketossystems.com/monolith.html)):
 
 ```
 MONOLITH_KEY=mk_... node benchmark/run.js 360

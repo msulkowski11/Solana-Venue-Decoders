@@ -13,7 +13,7 @@ Decode launches, trades and graduations on the Solana venues where new coins lau
 | Meteora DBC | `dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN` | launch, trade, graduation, migration |
 | Meteora DAMM v2 | `cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG` | swap |
 
-Extracted from the decoders behind [Monolith](https://ketos-theta.vercel.app/monolith.html), where they run in production.
+Extracted from the decoders behind [Monolith](https://www.ketossystems.com/monolith.html), where they run in production.
 
 ## Use
 
@@ -111,7 +111,7 @@ npm run snapshot   # then review the diff in test/expected.json
 
 ## Don't want to run the indexer yourself?
 
-[Monolith](https://ketos-theta.vercel.app/monolith.html) runs these decoders against several Solana nodes at once, merges the results, keeps the history and serves it as an API and a live stream, with holder counts and safety checks on top. There's a free key.
+[Monolith](https://www.ketossystems.com/monolith.html) runs these decoders against several Solana nodes at once, merges the results, keeps the history and serves it as an API and a live stream, with holder counts and safety checks on top. There's a free key.
 
 ## Licence
 
